@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>SIPENA - Struktur Organisasi</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+/* BACKGROUND */
+
+body{
+font-family:Arial;
+background: linear-gradient(135deg,#1e3c72,#2a5298);
+min-height:100vh;
+}
+
+/* HEADER */
+
+.sipena-header{
+background:linear-gradient(90deg,#0f2027,#203a43,#2c5364);
+color:white;
+padding:10px 20px;
+}
+
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:18px;
+font-weight:bold;
+}
+
+.logo img{
+width:40px;
+}
+
+/* SUB HEADER */
+
+.sub-header{
+background:#e9edf3;
+padding:8px 20px;
+display:flex;
+justify-content:space-between;
+font-weight:500;
+}
+
+/* WRAPPER */
+
+.wrapper{
+background:white;
+border-radius:15px;
+padding:25px;
+margin:20px;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+text-align:center;
+}
+
+/* CHART */
+
+#chartArea{
+overflow:auto;
+cursor:grab;
+transform-origin:top center;
+transition:0.2s;
+}
+
+/* TREE */
+
+.tree ul{
+padding-top:20px;
+position:relative;
+}
+
+.tree li{
+display:inline-block;
+text-align:center;
+list-style:none;
+padding:20px 5px 0 5px;
+position:relative;
+}
+
+.tree li::before,
+.tree li::after{
+content:'';
+position:absolute;
+top:0;
+right:50%;
+border-top:2px solid #ccc;
+width:50%;
+height:20px;
+}
+
+.tree li::after{
+right:auto;
+left:50%;
+border-left:2px solid #ccc;
+}
+
+.tree ul ul::before{
+content:'';
+position:absolute;
+top:0;
+left:50%;
+border-left:2px solid #ccc;
+height:20px;
+}
+
+/* BOX */
+
+.box{
+border:none;
+padding:10px;
+border-radius:10px;
+min-width:180px;
+font-size:13px;
+cursor:pointer;
+transition:0.2s;
+font-weight:500;
+}
+
+.box:hover{
+transform:scale(1.06);
+box-shadow:0 5px 12px rgba(0,0,0,0.25);
+}
+
+/* CAMAT */
+
+.head{
+background:linear-gradient(45deg,#ff512f,#dd2476);
+color:white;
+font-weight:bold;
+}
+
+/* SEKRETARIS */
+
+.vicehead{
+background:linear-gradient(45deg,#11998e,#38ef7d);
+color:white;
+}
+
+/* KEPALA SEKSI */
+
+.section{
+background:linear-gradient(45deg,#f7971e,#ffd200);
+color:#333;
+font-weight:bold;
+}
+
+/* STAFF (LEMBUT) */
+
+.staff{
+background:#f1f3f6;
+color:#555;
+border:1px solid #d6dbe3;
+}
+
+/* MOBILE */
+
+@media (max-width:768px){
+
+.box{
+min-width:130px;
+font-size:11px;
+padding:6px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header class="sipena-header">
+
+<div class="d-flex justify-content-between align-items-center flex-wrap">
+
+<div class="logo">
+<img src="LogoKec.Gandusari.jpeg">
+<span>SIPENA<br><small>Perangkat Daerah</small></span>
+</div>
+
+<div>
+<a class="btn btn-light btn-sm">⚙️ Pengaturan</a>
+<a class="btn btn-light btn-sm">🏢 Organisasi</a>
+<a class="btn btn-light btn-sm">📊 Kepegawaian</a>
+<a class="btn btn-danger btn-sm">🚪 Sign out</a>
+</div>
+
+</div>
+
+</header>
+
+<div class="sub-header">
+<div><b>PD :</b> KECAMATAN GANDUSARI</div>
+<div>⭐ Peta Jabatan</div>
+</div>
+
+<div class="wrapper">
+
+<h1>Struktur Organisasi</h1>
+<h2>Kecamatan Gandusari</h2>
+
+<div class="mb-3">
+
+<button class="btn btn-primary" onclick="zoomIn()">Zoom +</button>
+<button class="btn btn-secondary" onclick="zoomOut()">Zoom -</button>
+<button class="btn btn-success" onclick="resetZoom()">Reset</button>
+
+</div>
+
+<div id="chartArea">
+
+<div class="tree">
+
+<ul>
+
+<li>
+
+<div class="box head">CAMAT GANDUSARI</div>
+
+<ul>
+
+<li>
+
+<div class="box vicehead">Sekretaris Kecamatan</div>
+
+<ul>
+
+<li>
+
+<div class="box section">Kepala Sub Bagian Umum dan Kepegawaian</div>
+
+<ul>
+
+<li><div class="box staff">Penata Layanan Operasional</div></li>
+<li><div class="box staff">Pengolah Data dan Informasi</div></li>
+<li><div class="box staff">Pengadministrasi Perkantoran</div></li>
+<li><div class="box staff">Operator Layanan Operasional</div></li>
+<li><div class="box staff">Pranata Komputer Terampil</div></li>
+
+</ul>
+
+</li>
+
+<li>
+
+<div class="box section">Kepala Sub Bagian Penyusunan Program dan Keuangan</div>
+
+<ul>
+
+<li><div class="box staff">Penelaah Teknis Kebijakan</div></li>
+<li><div class="box staff">Pengolah Data dan Informasi</div></li>
+<li><div class="box staff">Pengadministrasi Perkantoran</div></li>
+
+</ul>
+
+</li>
+
+<li>
+
+<div class="box section">Kepala Seksi Pemerintahan</div>
+
+<ul>
+
+<li><div class="box staff">Penelaah Teknis Kebijakan</div></li>
+<li><div class="box staff">Pengolah Data dan Informasi</div></li>
+<li><div class="box staff">Pengadministrasi Perkantoran</div></li>
+
+</ul>
+
+</li>
+
+<li>
+
+<div class="box section">Kepala Seksi Pelayanan</div>
+
+<ul>
+
+<li><div class="box staff">Penelaah Teknis Kebijakan</div></li>
+<li><div class="box staff">Pengolah Data dan Informasi</div></li>
+<li><div class="box staff">Pengadministrasi Perkantoran</div></li>
+
+</ul>
+
+</li>
+
+<li>
+
+<div class="box section">Kepala Seksi Kesejahteraan</div>
+
+<ul>
+
+<li><div class="box staff">Penelaah Teknis Kebijakan</div></li>
+<li><div class="box staff">Pengolah Data dan Informasi</div></li>
+<li><div class="box staff">Pengadministrasi Perkantoran</div></li>
+
+</ul>
+
+</li>
+
+<li>
+
+<div class="box section">Kepala Seksi Pemberdayaan Masyarakat</div>
+
+<ul>
+
+<li><div class="box staff">Penelaah Teknis Kebijakan</div></li>
+<li><div class="box staff">Pengolah Data dan Informasi</div></li>
+<li><div class="box staff">Pengadministrasi Perkantoran</div></li>
+
+</ul>
+
+</li>
+
+<li>
+
+<div class="box section">Kepala Seksi Ketenteraman dan Ketertiban</div>
+
+<ul>
+
+<li><div class="box staff">Penelaah Teknis Kebijakan</div></li>
+<li><div class="box staff">Pengolah Data dan Informasi</div></li>
+<li><div class="box staff">Pengadministrasi Perkantoran</div></li>
+
+</ul>
+
+</li>
+
+</ul>
+
+</li>
+
+</ul>
+
+</li>
+
+</ul>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+let scale=1;
+
+function zoomIn(){
+scale+=0.1;
+chartArea.style.transform="scale("+scale+")";
+}
+
+function zoomOut(){
+scale-=0.1;
+if(scale<0.3)scale=0.3;
+chartArea.style.transform="scale("+scale+")";
+}
+
+function resetZoom(){
+scale=1;
+chartArea.style.transform="scale(1)";
+}
+
+/* DRAG CHART */
+
+let chart=document.getElementById("chartArea");
+
+let isDown=false;
+let startX,scrollLeft;
+
+chart.addEventListener("mousedown",(e)=>{
+isDown=true;
+startX=e.pageX-chart.offsetLeft;
+scrollLeft=chart.scrollLeft;
+});
+
+chart.addEventListener("mouseleave",()=>isDown=false);
+chart.addEventListener("mouseup",()=>isDown=false);
+
+chart.addEventListener("mousemove",(e)=>{
+
+if(!isDown)return;
+
+e.preventDefault();
+
+let x=e.pageX-chart.offsetLeft;
+
+let walk=(x-startX)*2;
+
+chart.scrollLeft=scrollLeft-walk;
+
+});
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
+```
